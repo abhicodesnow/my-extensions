@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Snip Text",
+  "version": "1.0",
+  "description": "Drag a box over a video, image or scan on any web page and copy the text inside it. Works offline.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2YKSeTWwGOIndb6tn711+BanUJjN2X7rQYfMz4sAoPwXQ/VoCuErEhTAoRPR3RMzkbQBuHvWJoVtGcZD1rCWlJybgY8lcQFqFhHIzeEFK10dPIHKLccKKNcFDOPi83dWWXkjqTP4UE+LpmUrGVm9PG8ysxcQTSeRgLpbDdoPxUsGNEMKor2ZbzBfCVUbT9o9FLm3xC+CgkhcmsokGTcbEH+jfVdzfYbVRHbd2evaSnWh79XFHciySQzCccCvs4XVhjuByvH1nb2dVoxp++G/NvrmppcftcpDvYo5ziQXdVglaNj9cYtPIqf2E0AtZ9NzlhdvL3zyD8w1HlERm9G1WwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "offscreen", "clipboardWrite"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_icon": "icon.png", "default_title": "Snip text from this page" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+S" } } },
+  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' data:; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" },
+  "icons": { "128": "icon.png" }
+}

@@ -1,0 +1,14 @@
+{
+ "small light": "The quick brown fox jumps over the lazy dog near the river bank. Invoice 4821 was paid on 12 March 2024, and the total came to $1,390.50 with tax.",
+ "small dark": "The quick brown fox jumps over the lazy dog near the river bank. Invoice 4821 was paid on 12 March 2024, and the total came to $1,390.50 with tax.",
+ "low contrast": "The quick brown fox jumps over the lazy dog near the river bank. Invoice 4821 was paid on 12 March 2024, and the total came to $1,390.50 with tax.",
+ "one word": "Subscribe",
+ "one number": "+91 98765 43210",
+ "code": "def total(items):     return sum(i.price for i in items)  print(total(cart))  # 42",
+ "video subtitle": "I never said it would be easy, only that it would be worth it.",
+ "subtitle on a busy scene": "Where were you when the lights went out? Right here, waiting for you.",
+ "yellow subtitle": "Where were you when the lights went out? Right here, waiting for you.",
+ "video slide": "Binary Search Time complexity: O(log n) Works only on sorted arrays",
+ "scanned page": "The quick brown fox jumps over the lazy dog near the river bank. Invoice 4821 was paid on 12 March 2024, and the total came to $1,390.50 with tax. Signed by the branch manager.",
+ "infographic": "72% 3.5x 140 of users faster countries"
+}
