@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "cherry-blossom",
+  "version": "1.0.0",
+  "description": "Cherry blossom petals falling over every page you visit.",
+  "minimum_chrome_version": "111",
+  "icons": { "128": "icon.png" },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["petals.js"] }],
+  "action": { "default_popup": "popup.html", "default_title": "cherry-blossom" }
+}

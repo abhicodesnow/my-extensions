@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>cherry-blossom</title>
+<style>
+  :root { color-scheme: light dark; --ink: light-dark(#3a2129, #f9e9ed); --dim: light-dark(#7d5c67, #c3a3ad); --line: light-dark(#efd5dc, #4d3740); --pink: light-dark(#c23f66, #f08ba8); accent-color: var(--pink); }
+  body { width: 300px; margin: 0; font: 14px/1.4 system-ui, sans-serif; color: var(--ink); background: light-dark(#fff8f9, #241a1e); }
+  main { position: relative; z-index: 1; padding: 16px; display: grid; gap: 18px; }
+  header, .head { display: flex; justify-content: space-between; align-items: baseline; }
+  h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  label, .name { font-weight: 600; }
+  output, small { color: var(--dim); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; margin: 6px 0 0; display: block; }
+  .toggle { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .toggle input { width: 16px; height: 16px; margin: 0; }
+  ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 8px 0 0; padding: 0; }
+  li { display: grid; justify-items: center; gap: 2px; }
+  input[type=color] { width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 18px 4px; background: none; cursor: pointer; overflow: hidden; }
+  input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+  input[type=color]::-webkit-color-swatch { border: 0; }
+  button { font: inherit; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  button:hover { border-color: var(--pink); }
+  :focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  #add { width: 36px; height: 36px; font-size: 18px; border-style: dashed; border-radius: 18px 4px; }
+  .remove { width: 24px; height: 24px; border: 0; color: var(--dim); }
+  #reset { padding: 6px 12px; justify-self: start; }
+</style>
+<main>
+  <header><h1>cherry-blossom</h1><label class="toggle"><input type="checkbox" id="enabled"> On</label></header>
+  <div><div class="head"><label for="fallSpeed">fallSpeed</label><output for="fallSpeed"></output></div>
+    <input type="range" id="fallSpeed" min="0.2" max="5" step="0.1"><small>Higher is slower</small></div>
+  <div><div class="head"><label for="maxSize">maxSize</label><output for="maxSize"></output></div>
+    <input type="range" id="maxSize" min="6" max="60" step="1"></div>
+  <div><div class="head"><label for="delay">delay</label><output for="delay"></output></div>
+    <input type="range" id="delay" min="50" max="2000" step="50"><small>Time between petals. Lower means more petals</small></div>
+  <div><span class="name">colors</span><ul></ul></div>
+  <button id="reset">Reset</button>
+</main>
+<script src="petals.js"></script>
+<script src="popup.js"></script>
+</html>
