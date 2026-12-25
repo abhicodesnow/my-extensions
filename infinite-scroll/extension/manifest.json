@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Infinite Pages",
+  "version": "1.0",
+  "description": "Joins the next page of search results, forums, blogs and shops underneath as you scroll, so you never click \"Next\".",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_icon": "icon.png", "default_title": "Infinite Pages: click to turn off for this site" },
+  "icons": { "128": "icon.png" },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_idle" }]
+}
