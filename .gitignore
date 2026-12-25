@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+package-lock.json
+
+# Your own music for Ambient Tabs
+ambient-tabs/extension/music/*/*
+ambient-tabs/extension/sounds/*/*
+!TRACKS.txt
+
+# Pages saved from Codeforces for LeetForces' tests
+leetforces/test/pages/
+leetforces/test/assets/

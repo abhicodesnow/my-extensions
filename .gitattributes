@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*/extension/pdfjs/** linguist-vendored
+*/extension/mupdf/** linguist-vendored
+*/extension/ocr/** linguist-vendored
+leetforces/extension/editor/** linguist-vendored
+phone-handoff/extension/qrcode.js linguist-vendored
+*.bcmap binary
+*.pfb binary
+*.icc binary
+*.wasm binary
+*.gz binary
+*.ttf binary
