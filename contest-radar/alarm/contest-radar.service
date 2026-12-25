@@ -1,0 +1,11 @@
+[Unit]
+Description=Contest Radar alarm
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/Documents/contest-radar/alarm/radar.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target

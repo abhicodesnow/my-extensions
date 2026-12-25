@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Contest Radar</title>
+<style>
+  :root { color-scheme: light dark; --ink: light-dark(#1d2926, #e6efec); --dim: light-dark(#5c6b67, #94a8a2); --line: light-dark(#dbe4e1, #2b3b37); --bg: light-dark(#f8fbfa, #14201d); --over: light-dark(#e8f0ed, #20302c); --main: light-dark(#17705d, #7fe0c8); --hot: light-dark(#b3372b, #ff8f7f); }
+  * { box-sizing: border-box; }
+  body { width: 390px; margin: 0; font: 13px/1.4 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--main); outline-offset: 1px; border-radius: 6px; }
+  #next { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  #next b { display: block; font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--main); }
+  #next.hot b { color: var(--hot); }
+  ul { list-style: none; margin: 0; padding: 6px 8px; max-height: 330px; overflow-y: auto; }
+  li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; } li:hover { background: var(--over); }
+  li a { flex: 1; min-width: 0; color: inherit; text-decoration: none; } li a:hover strong { text-decoration: underline; }
+  li strong { display: block; font-weight: 600; } .dim, li small { color: var(--dim); font-size: 12px; }
+  .off strong { color: var(--dim); font-weight: 400; } time { white-space: nowrap; font-variant-numeric: tabular-nums; } .live { color: var(--hot); font-weight: 600; }
+  .bell { width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 8px; background: none; color: var(--main); cursor: pointer; } .bell:hover { background: var(--line); }
+  .bell[aria-pressed=false] { color: var(--dim); } .bell svg { display: block; width: 20px; height: 20px; } .bell[aria-pressed=true] .slash { display: none; }
+  footer { display: grid; gap: 9px; padding: 11px 16px 13px; border-top: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: 14px; } label { display: flex; align-items: center; gap: 5px; } input { accent-color: var(--main); margin: 0; }
+  select, footer button { padding: 4px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); } footer button { margin-left: auto; padding: 4px 12px; cursor: pointer; } footer button:hover { border-color: var(--main); }
+  #stop { display: block; width: calc(100% - 32px); margin: 12px 16px; padding: 10px; border: 0; border-radius: 8px; background: #b3372b; color: #fff; font-weight: 600; cursor: pointer; }
+  #down { padding: 18px 16px; } code { display: block; margin-top: 8px; padding: 8px 10px; border-radius: 7px; background: var(--over); user-select: all; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+</style>
+<div id="down" hidden><strong>The laptop alarm isn't running</strong><div>So no alarm will ring. Start it in a terminal, in the contest-radar folder:</div><code>./alarm/install.sh</code></div>
+<div id="up" hidden>
+  <div id="next"></div>
+  <button id="stop" hidden>Stop the alarm</button>
+  <ul id="list"></ul>
+  <footer>
+    <div class="row" id="sites"></div>
+    <div class="row"><label>Ring <select id="minutes"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option></select> before</label><button id="test">Test alarm</button></div>
+    <div class="dim" id="note" role="status" hidden></div>
+  </footer>
+</div>
+<script src="radar.js"></script>
+<script src="popup.js"></script>
+</html>
