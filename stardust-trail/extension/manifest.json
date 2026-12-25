@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "stardust-trail",
+  "version": "1.0.0",
+  "description": "A fading trail of stardust behind your mouse, watercolor blooms when you drag, and a pointer in your own colors.",
+  "minimum_chrome_version": "114",
+  "icons": { "128": "icon.png" },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["trail.js"], "all_frames": true }],
+  "action": { "default_popup": "popup.html", "default_title": "stardust-trail" }
+}

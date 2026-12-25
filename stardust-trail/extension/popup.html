@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>stardust-trail</title>
+<style>
+  :root { color-scheme: light dark; --ink: light-dark(#2a2438, #efeaf8); --dim: light-dark(#675f7a, #aea5c2); --line: light-dark(#dcd6e8, #453d57); --main: light-dark(#7a45cf, #b99af5); accent-color: var(--main); }
+  body { width: 300px; margin: 0; font: 14px/1.4 system-ui, sans-serif; color: var(--ink); background: light-dark(#fbfaff, #1d1928); }
+  main { padding: 16px; display: grid; gap: 16px; }
+  header, .head { display: flex; justify-content: space-between; align-items: baseline; }
+  h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  .head label, .name { font-weight: 600; }
+  output { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; margin: 6px 0 0; display: block; }
+  .check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .check input { width: 16px; height: 16px; margin: 0; }
+  .group { display: grid; gap: 8px; }
+  section { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+  ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 8px 0 0; padding: 0; }
+  li { display: grid; justify-items: center; gap: 2px; }
+  .pair { display: flex; gap: 20px; }
+  .pair label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  input[type=color] { width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; cursor: pointer; overflow: hidden; }
+  input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+  input[type=color]::-webkit-color-swatch { border: 0; }
+  button { font: inherit; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  button:hover { border-color: var(--main); }
+  :focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+  #add { width: 34px; height: 34px; font-size: 18px; border-style: dashed; border-radius: 50%; }
+  .remove { width: 24px; height: 24px; border: 0; color: var(--dim); }
+  #reset { padding: 6px 12px; justify-self: start; }
+</style>
+<main>
+  <header><h1>stardust-trail</h1><label class="check"><input type="checkbox" id="enabled"> On</label></header>
+  <div class="group">
+    <label class="check"><input type="checkbox" id="stardust"> Stardust when I move</label>
+    <label class="check"><input type="checkbox" id="blooms"> Watercolor when I click and drag</label>
+  </div>
+  <div><div class="head"><label for="length">Length</label><output for="length"></output></div>
+    <input type="range" id="length" min="200" max="4000" step="100"></div>
+  <div><div class="head"><label for="thickness">Thickness</label><output for="thickness"></output></div>
+    <input type="range" id="thickness" min="4" max="50" step="1"></div>
+  <div><div class="head"><label for="opacity">Opacity</label><output for="opacity"></output></div>
+    <input type="range" id="opacity" min="10" max="100" step="5"></div>
+  <div><span class="name">Trail colors</span><ul></ul></div>
+  <section>
+    <label class="check"><input type="checkbox" id="pointer"> Use my own pointer</label>
+    <div class="pair">
+      <label><input type="color" id="border"> Border</label>
+      <label><input type="color" id="inside"> Inside</label>
+    </div>
+  </section>
+  <button id="reset">Reset</button>
+</main>
+<script src="trail.js"></script>
+<script src="popup.js"></script>
+</html>
