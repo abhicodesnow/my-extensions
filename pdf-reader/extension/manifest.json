@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Clean PDF Reader",
+  "version": "2.2",
+  "description": "Reads and edits PDFs on your computer: calm themes, column zoom and pins; pages, forms, signatures, comments, redaction, OCR, compare.",
+  "minimum_chrome_version": "128",
+  "permissions": ["storage", "unlimitedStorage", "declarativeNetRequestWithHostAccess", "webNavigation", "identity", "nativeMessaging"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_icon": "icon.png", "default_title": "Clean PDF Reader: open a PDF" },
+  "icons": { "128": "icon.png" },
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" },
+  "web_accessible_resources": [{ "resources": ["viewer.html"], "matches": ["<all_urls>"] }]
+}
