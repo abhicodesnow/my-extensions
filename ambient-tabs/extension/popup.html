@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 340px; padding: 14px; display: grid; gap: 12px; }
+  header { display: flex; align-items: center; gap: 10px; }
+  header div { flex: 1; min-width: 0; }
+  #name { font-weight: 600; font-size: 15px; }
+  #site { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row { display: grid; grid-template-columns: 9.5em 1fr; align-items: center; gap: 8px; }
+  #now:empty, #missing:empty { display: none; }
+</style>
+<header>
+  <img src="icon.png" width="32" height="32" alt="">
+  <div><div id="name"></div><small id="site"></small></div>
+  <button id="mute"></button>
+</header>
+<label class="row">Volume <input id="volume" type="range" min="0" max="100"></label>
+<label class="row">This site plays <select id="pick"></select></label>
+<div id="mixer"></div>
+<small id="now"></small>
+<div id="missing" class="note"></div>
+<button id="settings">All settings</button>
+<script type="module" src="popup.js"></script>

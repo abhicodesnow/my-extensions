@@ -1,0 +1,13 @@
+:root { color-scheme: dark; --bg: #161922; --card: #1f2330; --line: #2e3445; --text: #e7e9ef; --dim: #9aa1b2; --accent: #8fb8ff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button, select { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type=range] { accent-color: var(--accent); width: 100%; }
+small, .dim { color: var(--dim); }
+.mixer { display: grid; gap: 2px; }
+.mixer label { display: grid; grid-template-columns: 9.5em 1fr; align-items: center; gap: 8px; }
+.note { background: #2b2417; border: 1px solid #5a4620; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+code { background: var(--card); padding: 1px 4px; border-radius: 4px; }

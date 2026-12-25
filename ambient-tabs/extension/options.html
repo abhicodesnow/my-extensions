@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ambient Tabs settings</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { max-width: 860px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 32px; }
+  #presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+  .card .top { display: flex; gap: 8px; }
+  .card .top input { flex: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+  textarea { width: 100%; height: 340px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 13px/1.5 ui-monospace, monospace; }
+  #error { color: #ff9b8f; }
+  table { border-collapse: collapse; } td { padding: 2px 16px 2px 0; }
+</style>
+<h1>Ambient Tabs</h1>
+<label><input type="checkbox" id="night"> After 9 PM, swap coffee shop for rain, wind chimes for fire, and play <code>music/night</code> if it has files</label>
+
+<h2>Soundscapes</h2>
+<div id="presets"></div>
+<p><button id="add">New soundscape</button></p>
+
+<h2>Which site plays what</h2>
+<p class="dim">One rule per line: a site, then a soundscape name from <span id="ids"></span>. The first match wins.
+  <code>github.com</code> covers its subdomains too, <code>*</code> matches anything, <code>github.com/*/issues</code> adds a path,
+  <code>localhost:3000</code> only that port, <code>/regex/</code> is tested on the whole address.</p>
+<textarea id="rules" spellcheck="false"></textarea>
+<p><button id="save">Save rules</button> <span id="error"></span></p>
+
+<h2>Your audio files</h2>
+<p class="dim">Put files in these folders inside the extension, then run <code>update-files.sh</code>. No reload needed.</p>
+<table id="files"></table>
+<script type="module" src="options.js"></script>
