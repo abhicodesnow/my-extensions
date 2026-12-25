@@ -1,0 +1,9 @@
+/* Only while the timer runs (youtube.js sets these on <html>). */
+[lock-in-feed] ytd-page-manager, [lock-in-feed] #frosted-glass,
+/* beside and under the video */
+[lock-in] #related, [lock-in] ytd-watch-next-secondary-results-renderer,
+/* on the video: end screen, the creator's end cards, "up next", and the grid when you scroll in fullscreen */
+[lock-in] .html5-endscreen, [lock-in] .ytp-ce-element, [lock-in] .ytp-autonav-endscreen-countdown-overlay, [lock-in] .ytp-fullscreen-grid,
+/* Shorts in search, channels and the menu; "People also watched" rows in search */
+[lock-in] ytd-reel-shelf-renderer, [lock-in] ytd-rich-shelf-renderer[is-shorts], [lock-in] grid-shelf-view-model, [lock-in] ytd-search ytd-shelf-renderer,
+[lock-in] ytd-video-renderer:has(a[href^="/shorts/"]), [lock-in] ytd-guide-entry-renderer:has(a[title="Shorts"]), [lock-in] ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) { display: none !important; }

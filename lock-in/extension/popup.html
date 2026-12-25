@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Lock-In Mode</title>
+<style>
+  :root { color-scheme: light dark; --ink: light-dark(#1f2933, #e8edf2); --dim: light-dark(#5b6672, #a3adb8); --line: light-dark(#d8dee4, #3a434d); --main: light-dark(#2e7d5b, #7fd1ab); --bad: light-dark(#c5221f, #f28b82); }
+  body { width: 310px; margin: 0; font: 14px/1.4 system-ui, sans-serif; color: var(--ink); background: light-dark(#fbfcfd, #1c2127); }
+  main { padding: 16px; display: grid; gap: 14px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; }
+  h1, h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  h2 { font-size: 14px; }
+  p { margin: 0; color: var(--dim); font-size: 12px; overflow-wrap: anywhere; }
+  section, form { display: grid; gap: 10px; }
+  #block { padding-top: 14px; border-top: 1px solid var(--line); }
+  .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  button, input { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; box-sizing: border-box; }
+  input { min-width: 0; width: 100%; padding: 7px 10px; }
+  input[type=number] { width: 68px; }
+  button { cursor: pointer; white-space: nowrap; }
+  button:hover { border-color: var(--main); }
+  .main { color: light-dark(#fff, #1c2127); background: var(--main); border-color: var(--main); }
+  .end { margin-left: auto; }
+  time { font-size: 44px; line-height: 1.1; font-weight: 300; font-variant-numeric: tabular-nums; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; max-height: 130px; overflow: auto; }
+  li { display: flex; align-items: center; max-width: 100%; box-sizing: border-box; padding: 2px 4px 2px 10px; font-size: 13px; border-radius: 99px; background: light-dark(#e6f0eb, #26332d); }
+  li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  li button { border: 0; padding: 2px 7px; }
+  .locked li { padding-right: 10px; } .locked li button { display: none; }
+  .bad { color: var(--bad); }
+  :focus-visible { outline: 2px solid var(--main); outline-offset: 1px; }
+  [hidden] { display: none !important; }
+</style>
+<main>
+  <header><h1>Lock-In Mode</h1><p id="today"></p></header>
+  <form id="start" hidden>
+    <input id="goal" type="text" maxlength="80" placeholder="What are you working on? (optional)" aria-label="What are you working on?" autocomplete="off">
+    <div class="times"><button type="button" data-min="25">25 min</button><button type="button" data-min="50">50 min</button><button type="button" data-min="90">90 min</button></div>
+    <div class="row"><input id="own" type="number" min="1" max="600" value="40" required aria-label="Your own time in minutes"> min <button class="main end">Start</button></div>
+  </form>
+  <section id="running" hidden>
+    <time></time>
+    <p id="doing"></p>
+    <button id="stop">End early</button>
+  </section>
+  <section id="block">
+    <h2>Blocked while locked in</h2>
+    <form id="add" class="row"><input id="entry" type="text" maxlength="100" placeholder="instagram.com or a word" aria-label="Site or word to block" autocomplete="off" spellcheck="false"><button>Block</button></form>
+    <p id="bad" class="bad" role="alert" hidden>Use a full site like x.com, or a word of 3 letters or more.</p>
+    <ul id="list"></ul>
+    <button id="usual" type="button">Add the usual distractions</button>
+    <p id="hint"></p>
+  </section>
+</main>
+<script src="shared.js"></script>
+<script src="popup.js"></script>
+</html>

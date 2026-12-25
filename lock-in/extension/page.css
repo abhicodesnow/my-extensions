@@ -1,0 +1,2 @@
+/* Under the "blocked" screen (page.js). Hidden, not removed, so the page and anything typed in it are still there afterwards. */
+[lock-in-blocked] body { visibility: hidden !important; }
