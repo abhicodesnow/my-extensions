@@ -1,0 +1,28 @@
+/* Everything private on WhatsApp Web is blurred until you point at it.
+   It blurs by place (the chat list, the open chat, the panels beside it), not by a list of names, so things it doesn't
+   recognise stay hidden. On its own this file blurs each area as a whole; shield.js opens the way to single chats and messages
+   (data-shield-path) and marks what you're pointing at (data-shield-show). If that script ever fails, everything stays blurred.
+   Keep these rules simple: :has() here made every mouse move take half a second in a big account. */
+
+html:not([data-shield="off"]) {
+  /* Rows, wherever they are: chats, search results, messages, contacts. Not the emoji and sticker panel, nor rows inside a row. */
+  & :is([role="row"], [role="listitem"]):not(:is([role="row"], [role="listitem"], footer, #expressions-panel-container) *),
+  /* Whatever else is in a private area: the chat's header, a pinned message, the contact card... */
+  & :is(#pane-side, #main, [data-testid="drawer-left"], [data-testid="drawer-right"], [data-shield-area]) > :not([data-shield-path], [role="row"], [role="listitem"], footer, :empty),
+  & [data-shield-path] > :not([data-shield-path], [role="row"], [role="listitem"], footer, :empty),
+  /* What you're writing, unless you're in it. Photos and statuses opened full screen. */
+  & #main footer:not(:focus-within),
+  & :is([data-animate-media-viewer], [data-animate-status-viewer]) > * {
+    filter: blur(9px);
+    transition: filter .15s;
+    /* Pictures and big names stay recognisable at that strength, so they get more. */
+    & :is(img, video, canvas, h1, h2, [style*="background-image"]) { filter: blur(16px); transition: filter .15s; }
+
+    /* Pointed at. The short wait keeps things from flashing up as the pointer passes over them. */
+    &[data-shield-show] {
+      filter: blur(0);
+      transition-delay: .12s;
+      & :is(img, video, canvas, h1, h2, [style*="background-image"]) { filter: blur(0); transition-delay: .12s; }
+    }
+  }
+}

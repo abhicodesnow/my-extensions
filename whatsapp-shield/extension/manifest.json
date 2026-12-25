@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Hover-to-Unblur Shield for WhatsApp Web",
+  "version": "1.0",
+  "description": "Blurs chat names, previews and messages on WhatsApp Web until you point at them, so nobody can read over your shoulder.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_icon": "icon.png", "default_title": "WhatsApp shield: on (Alt+H)" },
+  "icons": { "128": "icon.png" },
+  "commands": { "toggle": { "suggested_key": { "default": "Alt+H" }, "description": "Blur WhatsApp Web on or off" } },
+  "content_scripts": [{ "matches": ["https://web.whatsapp.com/*"], "css": ["shield.css"], "js": ["shield.js"], "run_at": "document_start" }]
+}
