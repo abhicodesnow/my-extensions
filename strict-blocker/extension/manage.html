@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Strict Blocker</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .switch { display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; }
+  .switch input { appearance: none; flex: none; width: 56px; height: 32px; margin: 0; border-radius: 99px; background: light-dark(#c3c8d2, #4a515e); cursor: pointer; transition: background .2s; }
+  .switch input::before { content: ''; display: block; width: 26px; height: 26px; margin: 3px; border-radius: 50%; background: #fff; transition: translate .2s; }
+  .switch input:checked { background: light-dark(#23754e, #3c9a6b); } .switch input:checked::before { translate: 24px; }
+  #proud { padding: 14px 16px; border-radius: 10px; color: var(--good); background: var(--goodbg); }
+  #proud strong { display: block; font-size: 18px; }
+  #proud.new { animation: pop .5s cubic-bezier(.2, 1.5, .4, 1); }
+  @keyframes pop { from { transform: scale(.94); opacity: 0; } }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  li { display: flex; align-items: center; max-width: 100%; padding-left: 14px; border-radius: 99px; background: light-dark(#eaecf6, #2b303c); }
+  li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  li button { border: 0; padding: 5px 12px; }
+  dialog { width: min(460px, calc(100vw - 32px)); padding: 28px; border: 0; border-radius: 16px; color: var(--ink); background: var(--card); box-shadow: 0 24px 70px rgba(0, 0, 0, .4); }
+  dialog::backdrop { background: rgba(0, 0, 0, .55); }
+  dialog h2 { font-size: 22px; margin-bottom: 10px; } dialog div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+<main>
+  <h1>Strict Blocker</h1>
+
+  <section>
+    <label class="switch"><h2>Block adult content</h2><input type="checkbox" role="switch" id="adult"></label>
+    <div id="proud" role="status" hidden><strong id="cheer"></strong><span id="days"></span></div>
+    <p class="dim">Checks the site, searches, title, text and picture descriptions of every page, hides 18+ posts on Reddit, and keeps SafeSearch on strict.</p>
+  </section>
+
+  <section>
+    <h2>Blocked sites and words</h2>
+    <form id="add"><input type="text" id="entry" maxlength="100" placeholder="instagram.com or a word" aria-label="Site or word to block" autocomplete="off" spellcheck="false"><button class="main">Block</button></form>
+    <p id="badEntry" class="bad" role="alert" hidden>Use a full site like x.com, or a word of 3 letters or more.</p>
+    <p id="note" class="dim" role="status">A site blocks all its pages. A word blocks any page with it in the address or title, searches included.</p>
+    <ul id="list"></ul>
+  </section>
+
+  <section>
+    <h2>Take me here instead</h2>
+    <form id="go"><input type="text" id="redirect" maxlength="500" placeholder="leetcode.com" aria-label="Website to open instead of a blocked one" autocomplete="off" spellcheck="false"><button>Save</button></form>
+    <p id="badGo" class="bad" role="alert" hidden></p>
+    <p id="where" class="dim" role="status"></p>
+  </section>
+</main>
+<dialog id="ask" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText"></p><div><button id="keep" class="main" autofocus>Keep it</button><button id="continue"></button></div></dialog>
+<script src="shared.js"></script>
+<script src="manage.js"></script>
+</html>

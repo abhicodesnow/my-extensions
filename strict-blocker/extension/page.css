@@ -1,0 +1,4 @@
+/* Set by page.js: pictures whose description is explicit; also the moment before you're sent away, and posts marked 18+ on Reddit (new and old design). */
+[strict-blocked] { visibility: hidden !important; }
+[strict-adult] :is(shreddit-post[nsfw], shreddit-post[over-18], article:has(> shreddit-post[nsfw]), .thing.over18) { display: none !important; }
+[strict-adult] [strict-hide] { visibility: hidden !important; }
