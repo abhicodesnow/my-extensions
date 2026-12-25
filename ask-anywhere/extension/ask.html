@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Ask Anywhere</title><link rel="stylesheet" href="ask.css">
+<main id="log" aria-live="polite" tabindex="0" aria-label="Chat" hidden></main>
+<form id="setup" hidden>
+  <h1 id="name"></h1>
+  <p id="about"></p>
+  <ol><li>Open <a id="get" target="_blank" rel="noopener"></a> and sign in. No card is needed.</li><li>Create an API key and copy it.</li><li>Paste it here:</li></ol>
+  <div class="row"><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Your key" aria-label="API key" required><button class="main">Save</button></div>
+  <p id="wrong" role="alert"></p>
+  <p class="small">The key stays in this browser. The page’s text is sent only when you turn on “Use this page”.</p>
+  <div class="row" id="other"><span class="small">Or use another AI:</span></div>
+</form>
+<form id="ask" hidden>
+  <textarea id="q" rows="1" placeholder="Ask anything…" aria-label="Your question"></textarea>
+  <div class="row" id="bar"><select id="ai" aria-label="Which AI"></select><button type="button" id="page" aria-pressed="false" title="Tab">Use this page</button><span id="note" role="status"></span><button type="button" id="fresh" hidden>New chat</button><button type="button" id="save" title="Download this chat as a file" hidden>Save</button><button class="main" id="send">Ask</button></div>
+</form>
+<script src="ask.js"></script></html>
