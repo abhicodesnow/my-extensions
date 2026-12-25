@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Video Pins",
+  "version": "1.1",
+  "description": "Press P while watching any web video to pin the moment on its progress bar. Click a pin to jump back.",
+  "permissions": ["storage"],
+  "action": { "default_icon": "icon.png", "default_title": "Video Pins: press P while watching to pin a moment. Click a pin to jump back, right-click to remove it." },
+  "icons": { "128": "icon.png" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["pins.js"], "all_frames": true, "match_about_blank": true, "run_at": "document_start" }]
+}
