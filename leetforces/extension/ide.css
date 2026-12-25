@@ -1,0 +1,21 @@
+:root { --bg: #fff; --side: #f5f6f8; --text: #1f2328; --soft: #5b636d; --line: #dfe3e8; --chip: #eef0f3; --blue: #1a66d6; --good: #0f7034; --bad: #cf222e; --red: #cf222e22; color-scheme: light; }
+:root.dark { --bg: #1e1e1e; --side: #18191b; --text: #e4e6ea; --soft: #9aa1ab; --line: #34363b; --chip: #2d2f34; --blue: #7fb0ff; --good: #4cc38a; --bad: #ff7b72; --red: #ff7b7230; color-scheme: dark; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 4px; padding: 0 10px; min-height: 40px; background: var(--side); border-bottom: 1px solid var(--line); }
+button, select { font: inherit; color: inherit; background: none; border: 0; border-radius: 6px; padding: 4px 9px; cursor: pointer; } select { background: var(--chip); } select option { background: var(--bg); }
+button:hover { background: var(--chip); } :focus-visible { outline: 2px solid var(--blue); outline-offset: -1px; } button:disabled { opacity: .5; cursor: default; }
+#saved { margin: 0 auto 0 6px; color: var(--soft); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#run { background: var(--chip); font-weight: 600; } #submit { background: #14803c; color: #fff; font-weight: 600; margin-left: 4px; } #submit:hover { background: #106a31; }
+#menu { position: relative; } #menu summary { list-style: none; cursor: pointer; padding: 4px 9px; border-radius: 6px; } #menu summary:hover { background: var(--chip); }
+#menu div { position: absolute; z-index: 9; top: 34px; left: 0; display: grid; padding: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px #0004; white-space: nowrap; } #menu div button { text-align: left; }
+main { flex: 1; min-height: 0; }
+#split { height: 7px; cursor: row-resize; background: var(--side); touch-action: none; } #split:hover, #split:focus-visible { background: var(--blue); outline: 0; }
+section { height: var(--below, 38%); display: flex; flex-direction: column; } nav { display: flex; gap: 4px; padding: 4px 10px; border-bottom: 1px solid var(--line); }
+nav button { color: var(--soft); } nav button[aria-pressed=true] { color: var(--text); background: var(--chip); font-weight: 600; }
+#cases, #result { flex: 1; overflow: auto; padding: 12px 16px 24px; }
+h1 { font-size: 19px; margin: 0 0 10px; } h1 small { margin-left: 12px; font-size: 12.5px; font-weight: 400; color: var(--soft); } h2 { font-size: 12.5px; font-weight: 500; color: var(--soft); margin: 12px 0 4px; }
+.good { color: var(--good); } .bad { color: var(--bad); } .soft { color: var(--soft); } .why { color: var(--bad); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; } .chip { color: var(--soft); } .chip[aria-pressed=true] { background: var(--chip); color: var(--text); font-weight: 600; } .chip.good::before, .chip.bad::before { content: '●'; margin-right: 6px; font-size: 10px; color: var(--good); } .chip.bad::before { color: var(--bad); }
+pre, textarea { width: 100%; margin: 0; padding: 9px 12px; border: 0; border-radius: 8px; background: var(--chip); color: var(--text); font: 13.5px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; } pre { max-height: 340px; overflow: auto; } textarea { resize: vertical; white-space: pre; } #given pre { max-height: 130px; }
+.differs { background: var(--red); margin: 0 -12px; padding: 0 12px; } .link { color: var(--blue); } a { color: var(--blue); }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>LeetForces editor</title>
+<link rel="stylesheet" href="editor/editor.css">
+<link rel="stylesheet" href="ide.css">
+<header>
+  <select id="lang" aria-label="Language"><option value="cpp20">C++20</option><option value="cpp23">C++23</option><option value="cpp17">C++17</option><option value="py">Python 3</option></select>
+  <button id="smaller" title="Smaller text" aria-label="Smaller text">A−</button><button id="bigger" title="Bigger text" aria-label="Bigger text">A+</button>
+  <button id="dark" title="Light or dark" aria-label="Light or dark">◐</button>
+  <details id="menu"><summary title="Template and reset" aria-label="Template and reset">⋯</summary><div>
+    <button id="keep">Use this code as my template</button><button id="reset">Start again from my template</button></div></details>
+  <span id="saved" role="status"></span>
+  <button id="run" title="Run the test cases (Ctrl + ')">▶ Run</button><button id="submit" title="Submit to Codeforces (Ctrl + Enter)">Submit</button>
+</header>
+<main id="code"></main>
+<div id="split" role="separator" tabindex="0" aria-label="Resize"></div>
+<section>
+  <nav><button id="t-cases" aria-pressed="true">Test cases</button><button id="t-result" aria-pressed="false">Result</button></nav>
+  <div id="cases"></div>
+  <div id="result" hidden><p class="soft">Press Run to try your code on the test cases.</p></div>
+</section>
+<script src="editor/editor.js"></script>
+<script src="check.js"></script>
+<script src="ide.js"></script>
+</html>

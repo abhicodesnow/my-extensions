@@ -1,0 +1,10 @@
+[Unit]
+Description=LeetForces: waits for a click on Run
+
+[Socket]
+ListenStream=127.0.0.1:38418
+Accept=yes
+MaxConnections=6
+
+[Install]
+WantedBy=sockets.target

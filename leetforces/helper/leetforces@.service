@@ -1,0 +1,15 @@
+[Unit]
+Description=LeetForces: one click on Run
+CollectMode=inactive-or-failed
+
+[Service]
+ExecStart=/usr/bin/python3 %h/Documents/leetforces/helper/runner.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+# A runaway program can't take the laptop down with it.
+MemoryMax=2G
+MemorySwapMax=0
+TasksMax=100
+OOMPolicy=continue
+RuntimeMaxSec=40

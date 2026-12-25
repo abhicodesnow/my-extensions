@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "LeetForces",
+  "version": "1.3",
+  "description": "Codeforces with LeetCode's layout: the problem on the left, a code editor on the right, and one click to run the samples or submit.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzTndoJINgaCqrUXWEli2SaS6nrHiaCCmivxrfqK4GwF8FT+EBL6YPrwrR2FtJ0j+/k86ehkGvZJ5pgVYuoGFkefrvGPpib/o1OoccrHQe8p19odHoPPKzrS+8vXBayUqx74D5cBTBH/YH76cCeE4ccXQZtSw5Kc5Y95jBxG44g6gHTlV3SENv3AvjxxJo6bqm108jjmBnjdYDy5SpVjXFfZgZEjGkU7JUrx8bm7AlxluNUVmzHU2SBSUNC8IX+POP+HdJLJi+fsI0pruYTcaCHZA5CBDH0pSoUSHiQ73Gs4WTS07TJuKIhyRnVOgBt9/8bs+AwGAYr2rn3r5qipZqQIDAQAB",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codeforces.com/contest/*/problem/*",
+        "https://codeforces.com/problemset/problem/*",
+        "https://codeforces.com/gym/*/problem/*",
+        "https://codeforces.com/group/*/contest/*/problem/*"
+      ],
+      "js": [
+        "page.js"
+      ],
+      "css": [
+        "page.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://codeforces.com/contest/*/submit*",
+        "https://codeforces.com/gym/*/submit*",
+        "https://codeforces.com/group/*/contest/*/submit*",
+        "https://codeforces.com/problemset/submit*",
+        "https://codeforces.com/contest/*/my*",
+        "https://codeforces.com/gym/*/my*",
+        "https://codeforces.com/group/*/contest/*/my*",
+        "https://codeforces.com/problemset/status*"
+      ],
+      "js": [
+        "submit.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ide.html"
+      ],
+      "matches": [
+        "https://codeforces.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_icon": "icon.png",
+    "default_title": "LeetForces: switch between this layout and the normal Codeforces page"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

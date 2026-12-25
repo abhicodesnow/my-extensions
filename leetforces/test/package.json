@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "scripts": { "test": "python3 test_runner.py && python3 test_save.py && node test.mjs" }, "dependencies": { "puppeteer-core": "^24.0.0" } }
