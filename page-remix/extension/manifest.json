@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Page Remix",
+  "version": "1.0",
+  "description": "Hide, move or resize any part of any website. It stays that way every time you visit.",
+  "permissions": ["storage", "unlimitedStorage", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["apply.js"], "run_at": "document_start" }],
+  "action": { "default_icon": "icon.png", "default_title": "Page Remix: change this page" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+R" } } },
+  "icons": { "128": "icon.png" }
+}
