@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Spotmark",
+  "version": "1.0.0",
+  "description": "Bookmark an exact spot in a long page and jump straight back to it.",
+  "minimum_chrome_version": "128",
+  "icons": { "128": "icon.png" },
+  "permissions": ["storage", "contextMenus", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["shared.js", "content.js"] }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Spotmark" },
+  "commands": {
+    "save": { "suggested_key": { "default": "Alt+B" }, "description": "Bookmark the selected text, or the text under the mouse" },
+    "_execute_action": { "suggested_key": { "default": "Alt+J" } }
+  }
+}

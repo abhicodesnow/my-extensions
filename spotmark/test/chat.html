@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>Fake chat</title>
+<style>
+body{margin:0;display:flex;height:100vh;font:16px/1.5 sans-serif}nav{width:200px;overflow-y:auto}main{flex:1;overflow-y:auto;position:relative}
+.m{padding:16px 24px;box-sizing:border-box}pre{overflow:auto}
+</style><nav></nav><main></main><script>
+const mode = location.pathname.split('/').pop(), N = 400;
+const main = document.querySelector('main');
+document.querySelector('nav').innerHTML = Array.from({length: 80}, (_, i) => `<p>Chat about topic ${i}</p>`).join('');
+// Every tenth message is the same prompt, to prove that repeats are told apart.
+const html = (i) => i % 10 === 0 ? `<p>Please explain that again in simpler words.</p>`
+  : `<p>Message ${i} opens with <b>shared</b> wording.</p><p>Paragraph for number ${i}: ${'filler words go here '.repeat(i % 7 * 6)}and the <code>detail_${i}</code> ends it.</p><pre>const value_${i} = ${i};\nreturn value_${i};</pre>`;
+const make = (i) => { const d = document.createElement('div'); d.className = 'm'; d.dataset.i = i; d.innerHTML = html(i); return d; };
+if (mode === 'late') setTimeout(() => {
+  for (let i = 0; i < N; i++) main.append(make(i));
+  main.scrollTop = 1e9;
+  // Something above grows after the jump.
+  setTimeout(() => { main.children[3].style.height = '900px'; }, 900);
+}, 1800);
+if (mode === 'older') {
+  let top = N - 20, busy = false;
+  for (let i = top; i < N; i++) main.append(make(i));
+  main.scrollTop = 1e9;
+  main.onscroll = () => {
+    if (main.scrollTop > 50 || busy || !top) return;
+    busy = true;
+    setTimeout(() => {
+      const height = main.scrollHeight, older = document.createDocumentFragment();
+      for (let i = Math.max(0, top - 20); i < top; i++) older.append(make(i));
+      top = Math.max(0, top - 20);
+      main.prepend(older);
+      main.scrollTop += main.scrollHeight - height;
+      busy = false;
+    }, 400);
+  };
+}
+if (mode === 'virtual') {
+  const H = 420, pad = document.createElement('div');
+  pad.style.height = N * H + 'px';
+  main.append(pad);
+  const draw = () => {
+    const first = Math.max(0, Math.floor(main.scrollTop / H) - 1);
+    pad.replaceChildren(...Array.from({length: 5}, (_, k) => first + k).filter((i) => i < N).map((i) => {
+      const d = make(i);
+      d.style.cssText = `position:absolute;top:${i * H}px;height:${H}px;overflow:hidden`;
+      return d;
+    }));
+  };
+  main.onscroll = () => requestAnimationFrame(draw);
+  draw();
+  main.scrollTop = 1e9;
+}
+if (mode === 'reverse') {
+  main.style.cssText = 'display:flex;flex-direction:column-reverse';
+  for (let i = N - 1; i >= 0; i--) main.append(make(i));
+}
+</script>
