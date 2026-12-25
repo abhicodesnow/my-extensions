@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Duplicate Tab Blocker",
+  "version": "1.0",
+  "description": "Opening a page that's already open? Goes to that tab and closes the new one. Click the icon to turn it on or off.",
+  "permissions": ["tabs", "webNavigation", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_icon": "icon.png", "default_title": "Duplicate Tab Blocker: on" },
+  "icons": { "128": "icon.png" }
+}
