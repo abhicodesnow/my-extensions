@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Side by Side</title>
+<link rel="stylesheet" href="popup.css">
+<section id="split" hidden>
+  <p id="count"></p>
+  <div class="row"><button id="swap">Swap sides</button><button id="separate">Separate them</button></div>
+</section>
+<header id="pick">
+  <input type="search" id="search" placeholder="Pick a tab to put beside this one" aria-label="Pick a tab to put beside this one" autocomplete="off" spellcheck="false" autofocus>
+  <fieldset id="sides">
+    <legend>Put it on the</legend>
+    <label><input type="radio" name="side" value="left" checked> Left</label>
+    <label><input type="radio" name="side" value="right"> Right</label>
+  </fieldset>
+  <p id="note" hidden>With 3 or 4, the tabs on the other side are copies, so those pages reload.</p>
+</header>
+<p id="status" role="status"></p>
+<ul id="tabs"></ul>
+<script src="popup.js"></script>
+</html>

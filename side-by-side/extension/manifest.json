@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Side by Side",
+  "version": "2.0",
+  "description": "Puts 2, 3 or 4 open tabs side by side in one window, with dividers you can drag.",
+  "permissions": ["tabs", "favicon", "storage", "scripting", "webNavigation", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_icon": "icon.png" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+W" } } },
+  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-src http: https:; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" },
+  "icons": { "128": "icon.png" }
+}
