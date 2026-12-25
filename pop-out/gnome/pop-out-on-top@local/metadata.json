@@ -1,0 +1,6 @@
+{
+  "uuid": "pop-out-on-top@local",
+  "name": "Pop Out on Top",
+  "description": "Keeps the browser's small floating windows above other windows. On Wayland the browser can't ask for this itself.",
+  "shell-version": ["50"]
+}
