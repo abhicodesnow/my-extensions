@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Downloads to Drive</title>
+<style>
+  :root { color-scheme: light dark; --ink: light-dark(#1f2933, #e8edf2); --dim: light-dark(#5b6672, #a3adb8); --line: light-dark(#d8dee4, #3a434d); --main: light-dark(#1a73e8, #8ab4f8); --bad: light-dark(#c5221f, #f28b82); accent-color: var(--main); }
+  body { width: 330px; margin: 0; font: 14px/1.4 system-ui, sans-serif; color: var(--ink); background: light-dark(#fbfcfd, #1c2127); }
+  main { padding: 16px; display: grid; gap: 14px; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  h1, h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  h2 { font-size: 13px; color: var(--dim); }
+  p { margin: 0; }
+  .dim { color: var(--dim); font-size: 12px; }
+  .check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .check input { width: 16px; height: 16px; margin: 0; }
+  section { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  label { font-weight: 600; }
+  input[type=text] { font: inherit; font-size: 12px; padding: 6px 8px; color: inherit; background: none; border: 1px solid var(--line); border-radius: 6px; width: 100%; box-sizing: border-box; }
+  code { font-size: 11px; word-break: break-all; padding: 6px 8px; border-radius: 6px; background: light-dark(#eef1f4, #262d35); }
+  button { font: inherit; padding: 6px 12px; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; justify-self: start; }
+  button:hover { border-color: var(--main); }
+  .primary { color: #fff; background: var(--main); border-color: var(--main); }
+  @media (prefers-color-scheme: dark) { .primary { color: #1c2127; } }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  a { color: var(--main); }
+  :focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 220px; overflow: auto; }
+  li { display: grid; gap: 2px; }
+  .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .failed { color: var(--bad); }
+  li button { padding: 2px 8px; font-size: 12px; }
+  #error { color: var(--bad); font-size: 12px; }
+  [hidden] { display: none !important; }
+</style>
+<main>
+  <header><h1>Downloads to Drive</h1><label class="check"><input type="checkbox" id="on"> On</label></header>
+
+  <section id="setup" hidden>
+    <label for="clientId">Google Client ID</label>
+    <input type="text" id="clientId" placeholder="1234-abc.apps.googleusercontent.com" spellcheck="false" autocomplete="off">
+    <p class="dim">In Google Cloud, add this as an authorised redirect URI:</p>
+    <code id="redirect"></code>
+    <button id="connect" class="primary">Connect Google Drive</button>
+  </section>
+
+  <section id="account" hidden>
+    <p>Uploading to <strong id="email"></strong></p>
+    <p class="dim">Files go into the “Browser Downloads” folder.</p>
+    <div class="row"><button id="reconnect">Reconnect</button><button id="disconnect">Disconnect</button></div>
+  </section>
+  <p id="files" class="failed" hidden>Some downloads can't be uploaded yet. In <b>brave://extensions</b> open this extension's <b>Details</b> and turn on <b>Allow access to file URLs</b>.</p>
+  <p id="error" role="alert"></p>
+
+  <section>
+    <h2>Recent uploads</h2>
+    <ul id="list"></ul>
+    <p class="dim" id="empty">Nothing yet. Download something while this is on.</p>
+  </section>
+</main>
+<script src="popup.js"></script>
+</html>
