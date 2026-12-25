@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "scripts": { "test": "node test.mjs open & node test.mjs manage & wait" }, "dependencies": { "puppeteer-core": "^24.0.0" } }

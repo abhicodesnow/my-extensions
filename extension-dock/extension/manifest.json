@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Extension Dock",
+  "version": "1.0",
+  "description": "All your extensions behind one button, sorted into groups.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1N81c5AdrZxMc0DbRiqQyAS6s4te2syhgzB01iaFvbdCRdMl+mck8CcCIVlkXU+2HoFizvo4UkTFPKPEoyFfr0QpkXwKa6ILB4Z/cOgIJCcDgsw1a59WpPrO8TvcaBAuvH0eAcT3PnGIHD3uKrtCPSN3EkVLM4DHXPSjlaCVSX8lXtjDiMWdji33ceo1F9LxYxRlGfDTem64Tm1ZVocgxoHJSkpwIAfdpH2SrIkdjvLgum5OW5BsSvu7O7lfFdgF8DehZ1FsjVo3eEHy5daYCybkeaun476QYypKY+SjlkSxPHukEYWpalb0pmg7o5xblaNKRIcpXCh4SPHSt/9MowIDAQAB",
+  "permissions": [
+    "management",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png",
+    "default_title": "Extension Dock"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+X"
+      }
+    }
+  }
+}
