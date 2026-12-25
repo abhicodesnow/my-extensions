@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Browser City",
+  "version": "1.0",
+  "description": "Every site you visit is a building in your city. The more time you spend there, the taller it grows.",
+  "permissions": ["storage", "tabs", "history", "alarms", "scripting", "favicon"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_icon": "icon.png", "default_title": "Browser City (Alt+M)" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+M" } } },
+  "icons": { "128": "icon.png" }
+}
