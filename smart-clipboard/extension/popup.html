@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Smart Clipboard</title>
+<link rel="stylesheet" href="popup.css">
+<header>
+  <input type="search" id="search" placeholder="Search copies and snippets" aria-label="Search copies and snippets" autocomplete="off" spellcheck="false" autofocus>
+  <button id="add" class="main">New snippet</button>
+</header>
+<p id="status" role="status"></p>
+<main>
+  <div class="head"><h2>Pinned</h2><button id="lock" class="quiet" hidden>Lock private</button></div>
+  <ul id="pins"></ul>
+  <p id="noPins" class="dim">Save your address, links or email templates with New snippet.</p>
+  <div class="head"><h2>Recent copies</h2><button id="clear" class="quiet">Clear all</button></div>
+  <ul id="history"></ul>
+  <p id="noHistory" class="dim">Nothing copied yet. Copy something on a web page and it shows up here.</p>
+</main>
+<footer>
+  <label><input type="checkbox" id="saving"> Save my copies</label>
+  <label id="siteRow" hidden><input type="checkbox" id="site"> <span>on <b id="host"></b></span></label>
+  <span id="cannot" class="dim" hidden>Can't save from this page. Try refreshing it.</span>
+</footer>
+
+<dialog id="editor" aria-labelledby="editorTitle">
+  <form method="dialog">
+    <h2 id="editorTitle"></h2>
+    <label class="field">Name <input id="label" required maxlength="80" autocomplete="off" placeholder="Home address"></label>
+    <label class="field">Text <textarea id="text" required maxlength="50000" rows="7"></textarea></label>
+    <label><input type="checkbox" id="private"> Private (bank, ID)</label>
+    <p class="dim">Private text is encrypted with your passphrase. The name stays readable, so don't put numbers in it.</p>
+    <div class="row"><button class="main" value="save">Save</button><button value="cancel" formnovalidate>Cancel</button><button type="button" id="remove" class="bad">Delete</button></div>
+  </form>
+</dialog>
+
+<dialog id="unlock" aria-labelledby="unlockTitle">
+  <form method="dialog">
+    <h2 id="unlockTitle"></h2>
+    <p class="dim" id="unlockHelp"></p>
+    <label class="field">Passphrase <input type="password" id="pass" required autocomplete="off"></label>
+    <label class="field" id="againRow">Type it again <input type="password" id="again" autocomplete="off"></label>
+    <p id="unlockError" class="bad" role="alert"></p>
+    <div class="row"><button class="main" id="unlockOk" type="button">Unlock</button><button value="cancel" formnovalidate>Cancel</button></div>
+    <button type="button" id="forgot" class="quiet"></button>
+  </form>
+</dialog>
+<script src="store.js"></script>
+<script src="popup.js"></script>
+</html>
