@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Download Bubble",
+  "version": "1.0",
+  "description": "When a download finishes, a little card pops up in the corner for 5 seconds: drag the file straight into a chat, email or upload box, or press Ctrl+C to copy it.",
+  "permissions": ["downloads", "downloads.open", "storage", "clipboardWrite"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_icon": "icon.png", "default_title": "Download Bubble: your last download shows here" },
+  "icons": { "128": "icon.png" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }],
+  "web_accessible_resources": [{ "resources": ["bubble.html"], "matches": ["<all_urls>"], "use_dynamic_url": true }]
+}
