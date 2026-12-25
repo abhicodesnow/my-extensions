@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Phone Handoff</title>
+<link rel="stylesheet" href="popup.css">
+<fieldset id="choices" hidden>
+  <legend>Show a code for</legend>
+  <label><input type="radio" name="what" value="page"> Page</label>
+  <label><input type="radio" name="what" value="link"> Link</label>
+  <label><input type="radio" name="what" value="text"> Text</label>
+</fieldset>
+<canvas id="code" role="img" aria-label="QR code" hidden></canvas>
+<p id="status" role="status"></p>
+<p id="content"></p>
+<script src="qrcode.js"></script>
+<script src="popup.js"></script>
+</html>

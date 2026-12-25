@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Phone Handoff",
+  "version": "1.0",
+  "description": "Shows a QR code for this page, or for the text or link you highlighted. Scan it to open it on your phone. Made on your computer; nothing is sent anywhere.",
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_icon": "icon.png" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Q" } } },
+  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" },
+  "icons": { "128": "icon.png" }
+}
