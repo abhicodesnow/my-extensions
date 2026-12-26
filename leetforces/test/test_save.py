@@ -17,6 +17,7 @@ with tempfile.TemporaryDirectory(dir=os.environ['XDG_RUNTIME_DIR'], prefix='leet
     S.save({**m, 'save': {**P, 'lang': 'py', 'code': 'print(1)'}}); assert set(json.loads((repo / S.LIST).read_text())['2050C']['files']) == {'cpp', 'py'}
     S.save({**m, 'save': {**P, 'round': '2305', 'index': 'A', 'name': 'New one', 'rating': None, 'tags': []}}); (repo / '.git/leetforces-asked').unlink()
     S.urllib.request.urlopen = lambda *a, **k: __import__('io').BytesIO(json.dumps({'result': {'problems': [{'contestId': 2305, 'index': 'A', 'rating': 900, 'tags': ['greedy']}]}}).encode()); S.save({**m, 'save': {'sync': True}}); assert '| 900 | [2305A. New one]' in G(hub, 'show', 'main:README.md'), 'the rating arrives later'
+    S.save({**m, 'save': {**P, 'round': '7', 'solved': '2026-01-02'}}); assert json.loads((repo / S.LIST).read_text())['7C']['solved'] == '2026-01-02'; assert S.save({**m, 'save': {'have': True}})['have']['2050C'] == ['cpp', 'py']
     G(repo, 'remote', 'set-url', 'origin', str(Path(t, 'gone'))); r = S.save({**m, 'save': {**P, 'code': 'int main(){return 0;}'}}); assert r['saved'] and not r['pushed'] and r['why'], 'offline: kept here'
     for bad in ({'index': '../x'}, {'round': '1/../../x'}, {'lang': 'sh'}, {'url': 'https://evil.example/x'}, {'code': ''}):
         try: S.save({**m, 'save': {**P, **bad}}); raise SystemExit(f'accepted {bad}')

@@ -18,7 +18,8 @@ def clean(m):
     if not (re.fullmatch(r'\d{1,7}', m['round']) and re.fullmatch(r'[A-Za-z]\w{0,3}', m['index']) and m['lang'] in EXT and re.fullmatch(r'https://codeforces\.com/[\w/-]{1,120}', m['url'])): raise ValueError('That isn’t a Codeforces problem')
     if not 0 < len(m['code']) < 1 << 20: raise ValueError('No code to save')
     text = lambda s, n: re.sub(r'\s+', ' ', re.sub(r'[\\`|<>\[\]*_#]', ' ', str(s))).strip()[:n]
-    return {**m, 'name': text(m['name'], 120), 'tags': [text(t, 40) for t in m.get('tags', [])[:20]], 'rating': m['rating'] if type(m.get('rating')) is int and 0 < m['rating'] < 5000 else None}
+    return {**m, 'name': text(m['name'], 120), 'tags': [text(t, 40) for t in m.get('tags', [])[:20]], 'rating': m['rating'] if type(m.get('rating')) is int and 0 < m['rating'] < 5000 else None,
+            'solved': m['solved'] if re.fullmatch(r'\d{4}-\d\d-\d\d', str(m.get('solved'))) else time.strftime('%F')}
 
 def readme(repo, problems):
     order = sorted(problems.items(), key=lambda p: (p[1]['rating'] or 9999, p[0]))
@@ -55,17 +56,18 @@ def push(repo):
         done(git(repo, 'push', '-q', 'origin', 'HEAD', wait=8))
 
 def save(m):
-    """{save: {round, index, name, url, lang, code, rating, tags}} or {save: {sync: true}}; hold: keep it on this laptop for now. Out: {saved, pushed, url} or {error}."""
+    """{save: {round, index, name, url, lang, code, rating, tags}} or {save: {sync: true}} or {save: {have: true}}; hold: keep it on this laptop for now. Out: {saved, pushed, url}, {have: {problem: [cpp, py]}} or {error}."""
     s, repo = m['save'], REPO
     if 'test' in m: repo = Path(os.environ['XDG_RUNTIME_DIR'], f"leetforces-test-{int(m['test'])}/repo")
     if not (repo / '.git').is_dir(): return {'error': 'To save solutions on GitHub, run helper/github.sh in the leetforces folder once.'}
     with open(repo / '.git/leetforces.lock', 'w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         problems = json.loads((repo / LIST).read_text()) if (repo / LIST).exists() else {}
+        if s.get('have'): return {'have': {k: list(p['files']) for k, p in problems.items()}}
         write = lambda: ((repo / LIST).write_text(json.dumps(problems, indent=1, ensure_ascii=False) + '\n'), readme(repo, problems))
         file = ''
         if not s.get('sync'):
-            s = clean(s); key, ext = s['round'] + s['index'], EXT[s['lang']]; old = problems.get(key, {'files': {}, 'solved': time.strftime('%F'), 'rating': None, 'tags': []})
+            s = clean(s); key, ext = s['round'] + s['index'], EXT[s['lang']]; old = problems.get(key, {'files': {}, 'solved': s['solved'], 'rating': None, 'tags': []})
             file = old['files'].get(ext) or f"{key}-{re.sub(r'[\W_]+', '-', s['name'].lower()).strip('-')[:80]}.{ext}"
             (repo / 'solutions').mkdir(exist_ok=True); (repo / 'solutions' / file).write_text(s['code'])
             problems[key] = {'name': s['name'], 'rating': s['rating'] or old['rating'], 'tags': s['tags'] or old['tags'], 'url': s['url'], 'files': {**old['files'], ext: file}, 'solved': old['solved']}

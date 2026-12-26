@@ -33,7 +33,7 @@ function build(problem, left = 45) {
   // Tags, rating and the tutorial are spoilers, so they stay folded.
   const topics = [...side?.querySelectorAll('.tag-box') ?? []].map((t) => t.textContent.trim()), tags = topics.map((textContent) => el('span', { className: 'lf-chip', textContent }));
   about = { round, index, name: name.replace(/^\w+\.\s*/, ''), url: location.origin + where[0], rating: Number(topics.find((t) => /^\*\d+$/.test(t))?.slice(1)) || null, tags: topics.filter((t) => !t.startsWith('*')) };
-  if (!running()) chrome.runtime.sendMessage({ sync: true });
+  if (!running()) { chrome.runtime.sendMessage({ sync: true }); missed().catch(() => {}); } // no answer: the next page tries again
   const links = [...side?.querySelectorAll('.sidebar-menu a[href*="/blog/entry/"]') ?? []].map((a) => el('a', { href: a.href, target: '_blank', textContent: a.textContent.trim() }));
   if (tags.length || links.length) statement.append(el('details', { className: 'lf-more' }, el('summary', { textContent: 'Tags, rating and tutorial (spoilers)' }), el('p', {}, ...tags), el('p', {}, ...links)));
 
@@ -91,8 +91,9 @@ const rows = (d) => [...d.querySelectorAll('tr[data-submission-id]')].map((t) =>
   const cell = (c) => t.querySelector(c)?.textContent.replace(/\s+/g, ' ').trim() ?? '', v = t.querySelector('[submissionVerdict]'), code = v?.getAttribute('submissionVerdict') ?? '', wait = t.querySelector('[waiting]')?.getAttribute('waiting') === 'true' || !code;
   return { id: +t.dataset.submissionId, index: t.querySelector('a[href*="/problem/"]')?.pathname.split('/').pop(), wait, good: code === 'OK', text: code === 'OK' ? 'Accepted' : v?.textContent.replace(/\s+/g, ' ').trim() || 'In queue…', time: cell('.time-consumed-cell'), memory: cell('.memory-consumed-cell'), lang: t.children[4]?.textContent.trim(), when: cell('.format-time') };
 }).filter((x) => x.index === index);
+const ask = (path) => fetch(path, { cache: 'no-store', signal: AbortSignal.timeout(8000) }); // in a busy contest an answer may never come
 const mine = async () => {
-  const r = await fetch(`${before}/${kind ?? 'contest'}/${round}/my`, { cache: 'no-store' }), d = new DOMParser().parseFromString(await r.text(), 'text/html');
+  const r = await ask(`${before}/${kind ?? 'contest'}/${round}/my`), d = new DOMParser().parseFromString(await r.text(), 'text/html');
   if (!r.ok || !d.querySelector('.status-frame-datatable')) throw new Error(r.ok ? 'Codeforces showed a different page' : `Codeforces answered ${r.status}`);
   return rows(d);
 };
@@ -107,7 +108,8 @@ async function submit({ lang, code }, showList) {
     const last = await mine().then((all) => all[0]?.id ?? 0, () => null); // null: couldn't tell
     const answer = new Promise((r) => { const hear = (m) => { if (m.note) say(m.note, { wait: true }); if (m.submitted) { chrome.runtime.onMessage.removeListener(hear); r(m.submitted); } }; chrome.runtime.onMessage.addListener(hear); });
     const tab = await chrome.runtime.sendMessage({ submit: { url: location.origin + (kind ? `${before}/${kind}/${round}/submit/${index}` : `/problemset/submit/${round}/${index}`), lang, code, round, index } });
-    const slow = setTimeout(() => chrome.runtime.sendMessage({ look: tab }), 25e3), a = await answer; clearTimeout(slow);
+    if (!tab) return say('Couldn’t open Codeforces’ submit page. Nothing was sent.', { bad: true });
+    const slow = setTimeout(() => chrome.runtime.sendMessage({ look: tab }), 12e3), a = await answer; clearTimeout(slow);
     if (a.closed && !a.sent) return say('The tab was closed. Nothing was sent.', { bad: true }); // closed after sending: the verdict still comes, for example when a duplicate tab blocker did it
     if (a.error) return say(a.error, { bad: true });
     let id = a.id > last ? a.id : undefined;
@@ -129,6 +131,21 @@ async function save(lang, code) {
   const hold = running(), saved = (text, url) => tell({ saved: { text, url } }); saved('Saving to GitHub…');
   const r = await chrome.runtime.sendMessage({ save: { ...about, lang, code }, hold });
   saved(r.error ? `Not saved to GitHub: ${r.error}` : r.pushed ? 'Saved to GitHub' : hold ? 'Saved on this laptop. It goes to GitHub after the contest.' : 'Saved on this laptop. GitHub couldn’t be reached, so it goes there later.', r.pushed ? r.url : undefined);
+}
+
+// Accepted code of the last 30 days that isn't saved yet: sent from the normal page, or this page was closed before the verdict.
+async function missed() {
+  const { caught = 0 } = await chrome.storage.local.get('caught'); if (!me() || Date.now() - caught < 3e5) return;
+  const { have } = await chrome.runtime.sendMessage({ have: true }); if (!have) return;
+  const { result } = await (await ask(`/api/user.status?handle=${encodeURIComponent(me())}&from=1&count=100`)).json();
+  for (const { id, verdict, creationTimeSeconds: at, programmingLanguage, author, problem: p } of result) {
+    const lang = /C\+\+/.test(programmingLanguage) ? 'cpp20' : /Py/.test(programmingLanguage) ? 'py' : '', ext = lang.slice(0, 3), age = Date.now() / 1000 - at, saved = have[`${p.contestId}${p.index}`] ??= [];
+    if (verdict !== 'OK' || !p.contestId || !lang || saved.includes(ext) || age > 30 * 86400 || (author?.participantType === 'CONTESTANT' && age < 3 * 3600)) continue; // that contest may still be on
+    const place = `/${p.contestId < 1e5 ? 'contest' : 'gym'}/${p.contestId}`, d = new DOMParser().parseFromString(await (await ask(`${place}/submission/${id}`)).text(), 'text/html'), code = d.querySelector('#program-source-text')?.textContent.replaceAll('\r\n', '\n');
+    if (code) { await chrome.runtime.sendMessage({ save: { round: `${p.contestId}`, index: p.index, name: p.name, url: `${location.origin}${place}/problem/${p.index}`, lang, code, rating: p.rating ?? null, tags: p.tags ?? [], solved: new Date(at * 1000).toLocaleDateString('sv') } }); saved.push(ext); }
+    await sleep(1000);
+  }
+  await chrome.storage.local.set({ caught: Date.now() });
 }
 
 async function submissions(list) {

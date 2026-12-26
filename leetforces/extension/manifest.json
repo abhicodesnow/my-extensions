@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LeetForces",
-  "version": "1.3",
+  "version": "1.4",
   "description": "Codeforces with LeetCode's layout: the problem on the left, a code editor on the right, and one click to run the samples or submit.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzTndoJINgaCqrUXWEli2SaS6nrHiaCCmivxrfqK4GwF8FT+EBL6YPrwrR2FtJ0j+/k86ehkGvZJ5pgVYuoGFkefrvGPpib/o1OoccrHQe8p19odHoPPKzrS+8vXBayUqx74D5cBTBH/YH76cCeE4ccXQZtSw5Kc5Y95jBxG44g6gHTlV3SENv3AvjxxJo6bqm108jjmBnjdYDy5SpVjXFfZgZEjGkU7JUrx8bm7AlxluNUVmzHU2SBSUNC8IX+POP+HdJLJi+fsI0pruYTcaCHZA5CBDH0pSoUSHiQ73Gs4WTS07TJuKIhyRnVOgBt9/8bs+AwGAYr2rn3r5qipZqQIDAQAB",
   "permissions": [

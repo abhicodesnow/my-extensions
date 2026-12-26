@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import puppeteer from 'puppeteer-core';
 const here = import.meta.dirname, dir = mkdtempSync(`${process.env.TMPDIR || tmpdir()}/lf-`), assets = `${here}/assets`; mkdirSync(assets, { recursive: true });
 execFileSync('openssl', ['req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes', '-subj', '/CN=test', '-days', '1', '-keyout', `${dir}/key.pem`, '-out', `${dir}/cert.pem`], { stdio: 'ignore' });
-export const site = { user: 'tester', human: false, same: false, sent: [], results: [], missing: [] }; // what the pretend site does, and what it got
+export const site = { user: 'tester', human: false, same: false, sent: [], results: [], missing: [], api: [], codes: {}, hang: 0 }; // what the pretend site does, and what it got
 const page = (n) => readFileSync(`${here}/pages/${n}.html`, 'utf8').replace(/<script async src="https:\/\/www.googletagmanager[^>]*><\/script>/, '');
 const guard = '<script type="text/javascript">if (window.parent.frames.length > 0) { window.stop(); }</script>'; // copied from the real pages: they won't load inside another page
 const form = (field, error = '') => `${guard}<div class="lang-chooser"></div><form class="submit-form" method="post"><input type="hidden" name="csrf_token" value="tok">${field}
@@ -28,7 +28,9 @@ const server = createServer({ key: readFileSync(`${dir}/key.pem`), cert: readFil
     site.results.unshift({ id: 1000 + site.sent.length, get verdict() { return asked++ < 1 ? 'TESTING' : site.verdict ?? 'OK'; }, passedTestCount: 4, timeConsumedMillis: 46, memoryConsumedBytes: 3 << 20, creationTimeSeconds: 1796616241, programmingLanguage: 'C++20 (GCC 13-64)', problem: { index } });
     r.statusCode = 302; r.setHeader('location', `/contest/${path.match(/\d+/)[0]}/my`); return r.end();
   }
-  if (path === '/never') return;
+  if (path === '/never' || (/\/my$/.test(path) && site.hang-- > 0)) return; // hang: that many requests get no answer
+  if (path === '/api/user.status') { r.setHeader('content-type', 'application/json'); return r.end(JSON.stringify({ status: 'OK', result: site.api })); }
+  if ((m = path.match(/submission\/(\d+)$/))) return html(`<pre id="program-source-text">${(site.codes[m[1]] ?? '').replace(/</g, '&lt;')}</pre>`);
   if (/\/my$/.test(path)) return html(`<img src="/never"><table class="status-frame-datatable"><tr><th>#</th></tr>${site.results.filter((s) => !(s.id > site.lag)).map((s) => { const v = s.verdict, wait = v === 'TESTING'; return `<tr data-submission-id="${s.id}"><td class="id-cell"><a class="view-source" href="/contest/2050/submission/${s.id}">${s.id}</a></td>
     <td class="status-small"><span class="format-time" data-locale="en">Dec/24/2026 22:02</span></td><td class="status-party-cell"><a href="/profile/tester">tester</a></td><td class="status-small" data-problemId="1"><a href="/contest/2050/problem/${s.problem.index}"> ${s.problem.index} - Name </a></td><td> C++20 (GCC 13-64) </td>
     <td class="status-cell status-small status-verdict-cell" submissionId="${s.id}" waiting="${wait}"><span class="submissionVerdictWrapper" submissionId="${s.id}" submissionVerdict="${wait ? '' : v}">${wait ? 'Running on test <span class="verdict-format-judged">5</span>' : v === 'OK' ? "<span class='verdict-accepted'>Happy New Year!</span>" : "<span class='verdict-rejected'>Wrong answer on test <span class=\"verdict-format-judged\">5</span></span>"}</span></td>
@@ -47,10 +49,12 @@ export const browser = await puppeteer.launch({
   executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', pipe: true, defaultViewport: null, acceptInsecureCerts: true, enableExtensions: [`${here}/../extension`, ...(process.env.ALSO?.split(',') ?? [])],
   args: ['--window-size=1500,900', '--mute-audio', `--host-resolver-rules=MAP *codeforces.com 127.0.0.1:${server.address().port}`],
 });
+// Before any page opens, or the first one would talk to the real repo.
+await (await (await browser.waitForTarget((t) => t.type() === 'service_worker' && t.url().endsWith('/background.js'))).worker()).evaluate((test) => chrome.storage.local.set({ test }), run);
 export const close = async () => { await browser.close(); rmSync(dir, { recursive: true }); rmSync(box, { recursive: true }); server.close(); server.closeAllConnections(); };
 export const nap = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function open(path) {
   const p = await browser.newPage(); p.errors = []; p.on('pageerror', (e) => p.errors.push(e.message)); await p.goto(`https://codeforces.com${path}`, { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('#lf iframe', { timeout: 8000 }); let ide; for (let i = 0; i < 80 && !ide; i++) { ide = p.frames().find((f) => f.url().endsWith('ide.html')); await nap(100); }
-  await ide.waitForSelector('.monaco-editor .view-line', { timeout: 10000 }); await ide.evaluate((test) => chrome.storage.local.set({ test }), run); return { p, ide };
+  await ide.waitForSelector('.monaco-editor .view-line', { timeout: 10000 }); return { p, ide };
 }

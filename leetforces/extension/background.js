@@ -9,8 +9,9 @@ async function run(job) {
   } catch { return { error: 'Can’t reach the runner. Run helper/install.sh in the leetforces folder once.' }; }
 }
 // Accepted code goes to your GitHub repo, through the same helper (save.py).
+const helper = async (m) => { const { test } = await chrome.storage.local.get('test'); return run({ ...m, ...(test ? { test } : {}) }); }; // test: a throwaway repo
 async function keep(save, hold) {
-  const { test } = await chrome.storage.local.get('test'), r = await run({ save, hold, ...(test ? { test } : {}) }); // test: a throwaway repo
+  const r = await helper({ save, hold });
   await chrome.storage.local.set({ synced: Date.now(), ...(r.error ? {} : { unsent: !r.pushed }) }); return r;
 }
 // Once a day, or when something still has to be sent. Also gets the ratings of new problems.
@@ -46,9 +47,10 @@ chrome.tabs.onRemoved.addListener(async (id) => { const job = (await jobs())[id]
 
 chrome.runtime.onMessage.addListener((m, sender, reply) => {
   if (sender.tab && sender.origin === 'https://codeforces.com') {
-    if (m.submit?.url.startsWith('https://codeforces.com/')) { open(m.submit, sender.tab).then(reply); return true; }
+    if (m.submit?.url.startsWith('https://codeforces.com/')) { open(m.submit, sender.tab).then(reply, () => reply()); return true; }
     if (m.look) { fromTab({ show: 'Codeforces is taking long. See what its tab says.' }, m.look).then(reply); return true; }
     if (m.save) { keep(m.save, m.hold).then(reply); return true; }
+    if (m.have) { helper({ save: { have: true } }).then(reply); return true; }
     if (m.sync) { sync(); return; }
     if (m.tab) { fromTab(m.tab, sender.tab.id).then(reply); return true; }
   }

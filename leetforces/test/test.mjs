@@ -79,6 +79,15 @@ try {
     const n = hub('rev-list', '--count', 'main'); await write(ide, `${GOOD}//contest`); await ide.click('#submit'); await until(result(ide), /Saved on this laptop\. It goes/, 25000); assert.equal(hub('rev-list', '--count', 'main'), n);
     await p.reload({ waitUntil: 'domcontentloaded' }); await nap(2500); assert.equal(hub('rev-list', '--count', 'main'), n); site.phase = 'Finished'; await p.close(); ({ p, ide } = await open('/contest/2050/problem/G')); await until(async () => hub('grep', '-c', '//contest', 'main', '--', 'solutions'), /:1$/);
   });
+  await check('a submissions list that never answers doesn’t stop Submit', async () => { site.hang = 1; const n = site.sent.length; await write(ide, `${GOOD}//slow`); await ide.click('#submit'); await until(title(ide), 'Accepted', 25000); assert.equal(site.sent.length, n + 1); await until(result(ide), /Saved to GitHub/); });
+  await check('accepted code sent another way is saved later: once, with its date, and not while its contest may be on', async () => {
+    const now = Math.floor(Date.now() / 1000), sub = (id, index, age, more = {}) => ({ id, verdict: 'OK', creationTimeSeconds: now - age, programmingLanguage: 'C++20 (GCC 13-64)', author: { participantType: 'CONTESTANT' }, problem: { contestId: 2300, index, name: `Name ${index}`, rating: 1100, tags: ['dp'] }, ...more });
+    site.api = [sub(9, 'E', 60), sub(8, 'D', 90000, { verdict: 'WRONG_ANSWER' }), sub(7, 'C', 90000), sub(6, 'C', 90001), sub(5, 'B', 40 * 86400), sub(4, 'A', 90000, { programmingLanguage: 'Java 21' }), sub(3, 'F', 60, { author: { participantType: 'PRACTICE' }, programmingLanguage: 'PyPy 3.10' })];
+    site.codes = Object.fromEntries(site.api.map((s) => [s.id, `code<${s.id}>\r\nend`])); const n = +hub('rev-list', '--count', 'main');
+    for (let i = 0; i < 2; i++) { await ide.evaluate(() => chrome.storage.local.set({ caught: 0 })); await p.close(); ({ p, ide } = await open('/contest/2050/problem/G')); await until(() => ide.evaluate(async () => (await chrome.storage.local.get('caught')).caught > 0), true); }
+    assert.equal(+hub('rev-list', '--count', 'main'), n + 2); assert.equal(hub('show', 'main:solutions/2300C-name-c.cpp'), 'code<7>\nend'); assert.equal(hub('show', 'main:solutions/2300F-name-f.py'), 'code<3>\nend');
+    const c = JSON.parse(hub('show', 'main:problems.json'))['2300C']; assert.deepEqual([c.name, c.rating, c.tags, c.url, c.solved], ['Name C', 1100, ['dp'], 'https://codeforces.com/contest/2300/problem/C', new Date((now - 90000) * 1000).toLocaleDateString('sv')]); site.api = [];
+  });
   await check('the page itself can’t press Run through our background', async () => assert.equal(await p.evaluate(() => typeof chrome?.runtime?.sendMessage), 'undefined'));
   await p.close(); site.user = '';
   site.user = 'tester'; ({ p, ide } = await open('/problemset/problem/4/A'));
